@@ -9,17 +9,20 @@ Business Analytics at the University of Santo Tomas, Manila.
 
 ## What's inside
 
-- **Home** — a hero with my Memoji, an About statement that fills in as you read, a "data is…" belief
-  that turns word by word, expertise, a 3D card carousel of my top 3 projects, experience,
-  certifications and contact.
-- **All work** (`/work`) — every project, filterable by Analytics, Web and Mobile.
-- **Project pages** (`/work/<project>`) — overview, my role and team, what I did, screenshots and links.
+- **Home** — a black hero with my name in italic serif and my Memoji in front of it (her eyes follow
+  your cursor), an About statement that fills in as you read, a "data is…" belief that turns word by
+  word, expertise, a 3D card carousel of my top picks, experience and certifications.
+- **All work** (`/work`) — every project as a rounded card, filterable by Analytics, Web and Mobile.
+- **Case study pages** (`/work/<project>`) — overview, role and team, what I did, the tools as a
+  moving band, screenshots you can open full screen, and the next project.
 - **Light and dark mode** — remembers your choice and follows your device's setting by default.
 - Responsive from phones to wide screens, and calm for visitors who turn on "reduce motion".
 
-| Selected work | Project page (dark mode) |
+| Top picks | All work |
 | --- | --- |
-| ![3D project carousel](docs/preview-work.webp) | ![ICSSCentral project page](docs/preview-project.webp) |
+| ![3D project carousel](docs/preview-work.webp) | ![All work page](docs/preview-all-work.webp) |
+
+![ServEase case study page](docs/preview-project.webp)
 
 ## Projects featured
 
