@@ -83,7 +83,7 @@ export default function Header() {
     }
     if (onHome || (id !== "top" && document.getElementById(id))) {
       scrollToId(id);
-      history.replaceState(null, "", id === "top" ? "/" : `#${id}`);
+      history.replaceState(null, "", id === "top" ? import.meta.env.BASE_URL : `#${id}`);
     } else {
       navigate(id === "top" ? "/" : `/#${id}`);
     }
@@ -93,7 +93,7 @@ export default function Header() {
     <>
       <header className={`site-header${hidden && !open ? " is-hidden" : ""}`}>
         <div className="wrap site-header__row">
-          <a href="/" className="site-header__mark" onClick={go("top")} aria-label="Kisshia De Jesus, home">
+          <a href={import.meta.env.BASE_URL} className="site-header__mark" onClick={go("top")} aria-label="Kisshia De Jesus, home">
             <Monogram size={22} />
           </a>
 
@@ -102,7 +102,7 @@ export default function Header() {
               {NAV.map((n) => (
                 <li key={n.id}>
                   <a
-                    href={`/#${n.id}`}
+                    href={`${import.meta.env.BASE_URL}#${n.id}`}
                     onClick={go(n.id)}
                     className={`roll-host${active === n.id ? " is-active" : ""}`}
                     aria-current={active === n.id ? "true" : undefined}
@@ -139,7 +139,7 @@ export default function Header() {
           <ol>
             {NAV.map((n, i) => (
               <li key={n.id} style={{ ["--i" as string]: i }}>
-                <a href={`/#${n.id}`} onClick={go(n.id)} tabIndex={open ? 0 : -1}>
+                <a href={`${import.meta.env.BASE_URL}#${n.id}`} onClick={go(n.id)} tabIndex={open ? 0 : -1}>
                   {n.label}
                 </a>
               </li>

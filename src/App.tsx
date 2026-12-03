@@ -12,6 +12,8 @@ const Project = lazy(() => import("./pages/Project"));
 // The one-file preview build uses an in-memory router and skips Vercel analytics.
 const isPreview = import.meta.env.VITE_PREVIEW === "1";
 const Router = isPreview ? MemoryRouter : BrowserRouter;
+// Vercel analytics only exist on Vercel; skip them on GitHub Pages (served under /portfolio/)
+const onVercel = !isPreview && import.meta.env.BASE_URL === "/";
 
 export default function App() {
   useEffect(() => {
@@ -20,7 +22,7 @@ export default function App() {
   }, []);
 
   return (
-    <Router>
+    <Router basename={isPreview ? undefined : import.meta.env.BASE_URL.replace(/\/$/, "") || undefined}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route
@@ -51,8 +53,8 @@ export default function App() {
       </Routes>
       <CustomCursor />
       <PageCurtain />
-      {!isPreview && <Analytics />}
-      {!isPreview && <SpeedInsights />}
+      {onVercel && <Analytics />}
+      {onVercel && <SpeedInsights />}
     </Router>
   );
 }

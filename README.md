@@ -3,7 +3,7 @@
 Personal portfolio of **Kisshia De Jesus**, a fourth-year BS Information Systems student specializing in
 Business Analytics at the University of Santo Tomas, Manila.
 
-<!-- Live site: add your Vercel link here once it's deployed -->
+**Live site:** [kisshia.github.io/portfolio](https://kisshia.github.io/portfolio/)
 
 ![Home page](docs/preview-home.webp)
 
