@@ -30,6 +30,12 @@ export default function Certifications() {
                   <p className="tone-muted">{c.by}</p>
                 </div>
                 <div className="ledger__note">
+                  {c.credentialId && (
+                    <p className="ledger__cred">
+                      <span className="label">Credential ID</span>
+                      <span className="ledger__cred-id">{c.credentialId}</span>
+                    </p>
+                  )}
                   {c.url && (
                     <a className="link ledger__link" href={c.url} target="_blank" rel="noreferrer">
                       View certificate <span className="arrow" aria-hidden="true">↗</span>

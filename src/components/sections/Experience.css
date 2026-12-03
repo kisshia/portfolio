@@ -86,3 +86,21 @@
     gap: 4px;
   }
 }
+
+/* a certificate's credential ID, set where the "View certificate" link sits */
+.ledger__cred {
+  display: grid;
+  gap: 8px;
+}
+.ledger__cred-id {
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  user-select: all;
+}
+@media (max-width: 760px) {
+  .ledger__cred {
+    margin-top: 14px;
+  }
+}
