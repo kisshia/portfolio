@@ -1,0 +1,175 @@
+.about {
+  padding-top: 0;
+}
+.about__pin {
+  position: relative;
+  height: 330vh;
+}
+.about__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 72px;
+}
+.about__sticky .sec-head {
+  margin-bottom: clamp(28px, 5vh, 56px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about__pin {
+    height: auto;
+  }
+  .about__sticky {
+    position: static;
+    height: auto;
+    padding-block: var(--section) 0;
+  }
+}
+.about__statement {
+  max-width: 27ch;
+  font-size: clamp(2rem, 1rem + 2.7vw, 3.9rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.about__statement .it {
+  letter-spacing: -0.02em;
+}
+
+.about__grid {
+  margin-top: 0;
+  row-gap: 56px;
+}
+.about__aside {
+  grid-column: 1 / span 5;
+}
+.about__body {
+  grid-column: 7 / span 6;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  display: grid;
+  gap: 1.2em;
+  max-width: 62ch;
+  color: var(--ink-2);
+  font-size: var(--fs-base);
+}
+
+/* "I believe data is ___": a quiet line that turns over every few seconds */
+.belief {
+  display: grid;
+  gap: 18px;
+
+}
+.belief__line {
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+.belief__slot {
+  position: relative;
+  display: block;
+  height: 1.15em;
+  overflow: hidden;
+  font-size: 1.45em;
+  margin-top: 0.08em;
+}
+.belief__word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translateY(105%);
+}
+.belief__word.is-on,
+.belief__word.is-past {
+  transition: transform 0.9s var(--ease);
+}
+.belief__word.is-on {
+  transform: none;
+}
+.belief__word.is-past {
+  transform: translateY(-105%);
+}
+
+.about__now {
+  margin-top: 0.3em;
+}
+.about__now li {
+  grid-template-columns: 1fr !important;
+  gap: 2px !important;
+}
+.about__now ul {
+  margin-top: 12px;
+}
+.about__now li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 9px 0;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .about__aside,
+  .about__body {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 520px) {
+  .about__now li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .belief__word {
+    transition: none;
+  }
+}
+
+/* two panels in one pinned screen: the statement, then the paragraphs */
+.about__panels {
+  position: relative;
+  display: grid;
+}
+.about__panel {
+  grid-area: 1 / 1;
+  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+}
+.js .about__pin[data-panels] .about__panel:not(.is-on) {
+  opacity: 0;
+  transform: translateY(40px);
+  pointer-events: none;
+}
+.js .about__pin[data-panels] .about__panel.is-past {
+  transform: translateY(-40px);
+}
+.about__panel--body {
+  display: grid;
+  gap: 0.8em;
+  max-width: 60ch;
+  align-content: start;
+}
+/* the paragraphs use the statement's voice, one size down */
+.about__para {
+  font-size: clamp(1.15rem, 0.75rem + 1.05vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .about__pin[data-panels] .about__panel {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .about__panels {
+    gap: 48px;
+  }
+  .about__panel {
+    grid-area: auto;
+  }
+}

@@ -1,0 +1,361 @@
+.hero {
+  /* the full name sits centred on one line across the page */
+  --name: calc((min(100vw, var(--maxw)) - 2 * var(--gutter)) / 5.4);
+  position: relative;
+  padding-top: clamp(88px, 12vh, 120px);
+  padding-bottom: clamp(28px, 6vh, 64px);
+  overflow: hidden;
+  /* the black hero always fills the whole first screen */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+.hero > .wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero__meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 16px;
+}
+.hero__meta > :last-child {
+  text-align: right;
+}
+
+/* ── name ─────────────────────────────────────────── */
+.hero__name {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 0.2em;
+  margin-top: clamp(6px, 2vh, 24px);
+  /* the name is set in the serif: elegant, and the same voice as the italic accents and footer wordmark */
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: var(--name);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-align: center;
+  white-space: nowrap;
+}
+.hero__word {
+  display: inline-flex;
+}
+.hero__word.it {
+  letter-spacing: -0.02em;
+}
+.hero__letter {
+  display: inline-block;
+  overflow: hidden;
+  /* clip only top/bottom for the rise-in; extra side room keeps the tight letters whole */
+  /* generous room below and to the left so italic descenders (the J) are never clipped */
+  padding: 0.1em 0.14em 0.32em 0.2em;
+  margin: -0.1em -0.14em -0.32em -0.2em;
+  vertical-align: top;
+}
+.hero__letter > span {
+  display: inline-block;
+}
+.js .hero__letter > span {
+  animation: hero-rise 1.25s var(--ease) both;
+  animation-delay: calc(var(--i) * 45ms + 80ms);
+}
+@keyframes hero-rise {
+  from { transform: translateY(102%); }
+  to { transform: none; }
+}
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ── stage: sentence · Memoji · actions ───────────── */
+.hero__stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(16px, 3vw, 56px);
+  flex: 1;
+}
+.hero__portrait {
+  /* she hangs from the name, not the floor, so her head always overlaps it */
+  align-self: start;
+}
+.hero__left {
+  justify-self: start;
+}
+.hero__right {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.js .hero__right {
+  animation: hero-fade 1.2s var(--ease) both 0.9s;
+}
+
+.hero__headline {
+  font-size: clamp(1.4rem, 0.8rem + 1.45vw, 2.5rem);
+  font-weight: 450;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  max-width: 15ch;
+}
+.hero__headline .it {
+  letter-spacing: -0.015em;
+}
+.tone-muted {
+  color: var(--muted);
+}
+
+/* pictures inside the sentence (kept square and monochrome) */
+.chip {
+  display: inline-grid;
+  place-items: center;
+  width: 1.55em;
+  height: 0.92em;
+  margin: 0 0.18em 0 0.02em;
+  vertical-align: -0.1em;
+  background: var(--ink);
+  color: var(--bg);
+  overflow: hidden;
+  transform: rotate(var(--tilt, -3deg));
+  transition: transform 0.5s var(--ease);
+}
+.chip--ui {
+  --tilt: 3deg;
+  background: var(--plate);
+  color: var(--ink);
+  outline: 1px solid var(--rule);
+}
+.chip:hover {
+  transform: rotate(0) scale(1.08);
+}
+.chip svg {
+  width: 82%;
+  height: auto;
+  fill: currentColor;
+  stroke: currentColor;
+}
+.chip--photo {
+  --tilt: -2deg;
+  background: var(--plate);
+}
+.chip--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+.hero__status {
+  color: var(--ink-2);
+}
+.hero__personality {
+  margin-top: 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: var(--fs-lg);
+  color: var(--muted);
+  max-width: 22ch;
+}
+
+/* ── portrait: centred, rising up into the name ───── */
+.hero__portrait {
+  position: relative;
+  z-index: 2;
+  width: min(34vw, calc((100vh - var(--name) * 0.5 - 215px) * 0.76), 540px);
+  /* she stands in front of the name: the letters sit behind, just over the top of her head */
+  margin-top: calc(var(--name) * -0.5);
+}
+.js .hero__portrait {
+  animation: hero-fade 1.4s var(--ease) both 0.35s;
+}
+
+.hero__frame,
+.hero__placeholder {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: var(--plate);
+  filter: grayscale(1) contrast(1.05);
+}
+.js .hero__placeholder,
+.js .is-photo .hero__frame {
+  animation: hero-unveil 1.5s var(--ease) both 0.3s;
+}
+@keyframes hero-unveil {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+.hero__frame {
+  position: relative;
+  overflow: hidden;
+  filter: none;
+}
+.hero__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
+.is-color .hero__frame img,
+.chip--photo.is-color img {
+  filter: none;
+}
+/* a cut-out picture sits straight on the page, with no frame or background behind it */
+.is-cutout .hero__frame {
+  background: none;
+  overflow: visible;
+}
+.is-cutout .hero__frame img {
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  transition: transform 1.2s var(--ease);
+}
+/* in dark mode, a faint rim light keeps the black hair from melting into the page */
+:root[data-theme="dark"] .is-cutout .hero__face,
+.inverse .is-cutout .hero__face {
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.08));
+}
+:root[data-theme="dark"] .is-cutout:not(.is-color) .hero__face,
+.inverse .is-cutout:not(.is-color) .hero__face {
+  filter: grayscale(1) drop-shadow(0 0 1px rgba(255, 255, 255, 0.35)) drop-shadow(0 0 28px rgba(255, 255, 255, 0.08));
+}
+.hero__portrait:hover .hero__face {
+  transform: scale(1.025);
+}
+
+/* the Memoji's face: the picture, plus two irises that follow the cursor inside the eye openings */
+.is-cutout .hero__frame {
+  aspect-ratio: 742 / 979;
+}
+.hero__face {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transition: transform 1.2s var(--ease);
+}
+.hero__face > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero__eye {
+  position: absolute;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.hero__iris {
+  position: absolute;
+  background-size: 100% 100%;
+  will-change: transform;
+}
+.hero__placeholder {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  color: var(--muted);
+  background:
+    linear-gradient(var(--rule), var(--rule)) center / 1px 100% no-repeat,
+    linear-gradient(var(--rule), var(--rule)) center / 100% 1px no-repeat,
+    var(--plate);
+  border: 1px solid var(--rule);
+}
+.hero__placeholder svg {
+  color: var(--ink);
+  background: var(--plate);
+  padding: 10px;
+  box-sizing: content-box;
+}
+.hero__placeholder .label,
+.hero__placeholder-hint {
+  background: var(--plate);
+  padding: 2px 8px;
+}
+.hero__placeholder-hint {
+  font-size: var(--fs-xs);
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@media (max-width: 1024px) {
+  .hero__stage {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 28px;
+  }
+  .hero__right {
+    grid-column: 1 / -1;
+    justify-self: center;
+    align-items: center;
+    text-align: center;
+  }
+  .hero__ctas {
+    justify-content: center;
+  }
+  .hero__portrait {
+    width: min(42vw, 420px);
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    /* still one line on phones */
+    --name: calc((100vw - 2 * var(--gutter)) / 5.5);
+    padding-top: 84px;
+  }
+  .hero__meta {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero__meta-mid {
+    display: none;
+  }
+  .hero__name {
+    row-gap: 0.04em;
+  }
+  .hero__stage {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .hero__portrait {
+    order: -1;
+    width: 62vw;
+    margin-top: calc(var(--name) * -0.4);
+    align-self: center;
+  }
+  .hero__left {
+    justify-self: center;
+  }
+  .hero__headline {
+    margin-inline: auto;
+    max-width: 18ch;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .hero__letter > span,
+  .js .hero__right,
+  .js .hero__portrait,
+  .js .hero__placeholder {
+    animation: none;
+  }
+}

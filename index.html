@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Kisshia De Jesus · Business Analytics &amp; Design</title>
+    <meta
+      name="description"
+      content="Kisshia De Jesus is a fourth-year Information Systems student in Business Analytics at the University of Santo Tomas, working where data analysis meets frontend development and UI/UX design."
+    />
+    <meta name="author" content="Kisshia De Jesus" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- link previews -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kisshia De Jesus · Business Analytics & Design" />
+    <meta
+      property="og:description"
+      content="Information Systems student in Business Analytics at UST, working where data analysis meets frontend development and design."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- theme: the visitor's saved choice, otherwise their system setting (runs before paint) -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("kd-theme"); } catch (e) {}
+        if (t !== "light" && t !== "dark") {
+          t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Kisshia De Jesus, Information Systems (Business Analytics) student at the University of Santo Tomas. Email: kisshia.dejesus@gmail.com</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

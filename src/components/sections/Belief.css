@@ -1,0 +1,74 @@
+.belief-sec__pin {
+  position: relative;
+  /* one screen per word, plus a little room to read the last one */
+  height: calc(100vh + var(--n, 6) * 42vh);
+}
+.belief-sec__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+.belief-sec__lead {
+  margin-top: 18px;
+  font-size: clamp(2rem, 1rem + 4vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+.belief-sec__words {
+  position: relative;
+  height: 1.05em;
+  font-size: clamp(5rem, 1rem + 15vw, 17rem);
+  line-height: 1;
+  overflow: hidden;
+  width: 100%;
+}
+.belief-sec__word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  transform: translateY(105%) rotate(4deg);
+  transform-origin: 50% 100%;
+  opacity: 0;
+  transition: transform 0.9s var(--ease), opacity 0.5s ease;
+}
+.belief-sec__word.is-on {
+  transform: none;
+  opacity: 1;
+}
+.belief-sec__word.is-past {
+  transform: translateY(-105%) rotate(-3deg);
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .belief-sec__pin {
+    height: auto;
+  }
+  .belief-sec__sticky {
+    position: static;
+    height: auto;
+    padding-block: var(--section);
+  }
+  .belief-sec__words {
+    justify-content: center;
+    height: auto;
+    font-size: clamp(2.5rem, 1rem + 5vw, 5rem);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.3em;
+  }
+  .belief-sec__word {
+    position: static;
+    transform: none;
+    opacity: 1;
+  }
+}
