@@ -408,6 +408,9 @@ ul,ol{list-style:none;padding:0}
 
 
 
+
+
+
 /* ════ case study + all works, redesigned ════ */
 .drawer__bar{background:rgba(10,10,11,.84);color:var(--b-ink);backdrop-filter:blur(14px)}
 .drawer__bar button{background:var(--b-ink);color:var(--b-bg)}
@@ -726,6 +729,15 @@ ul,ol{list-style:none;padding:0}
 @media (max-width:760px){
   .track{margin:auto 0;--cw:min(80vw,calc((100svh - 300px)/1.38))}
 }
+
+/* carousel: cards glide to the next position instead of following the scroll */
+.pcard{transition:transform 1s var(--ease),opacity .6s ease}
+.pcard::after{transition:opacity .8s ease}
+/* hero name: wider mask so the K's arm (and every italic overhang) is never clipped */
+.hero__name .ch{padding:.08em .3em .18em;margin:-.08em -.3em -.18em}
+/* expertise circle: solid at rest, outline on hover */
+.dept__top .dot-mark{background:var(--b-ink)}
+.dept:hover .dept__top .dot-mark{background:transparent}
 </style>
 </head>
 <body class="no-js">
@@ -982,7 +994,10 @@ ul,ol{list-style:none;padding:0}
   const layout = () => {
     const r = picks.getBoundingClientRect(), tot = r.height - innerHeight;
     const p = Math.min(Math.max(-r.top / tot, 0), 1);
-    f = p * (cards.length - 1);
+    // snap: each card owns an equal slice of the scroll, and the deck only ever rests on a whole card
+    const idx = Math.min(cards.length - 1, Math.floor(p * cards.length));
+    if (idx === f && cards[0].style.transform) return;
+    f = idx;
     const cw = cards[0].offsetWidth, gap = cw * 0.86;
     cards.forEach((c, i) => {
       const d = i - f, a = Math.abs(d);
@@ -992,7 +1007,7 @@ ul,ol{list-style:none;padding:0}
     });
     pdots.forEach((d, i) => d.classList.toggle("on", Math.round(f) === i));
   };
-  const toCard = i => { i = Math.max(0, Math.min(cards.length - 1, i)); const top = picks.getBoundingClientRect().top + scrollY; scrollToY(top + (picks.offsetHeight - innerHeight) * (i / (cards.length - 1)) + 1); };
+  const toCard = i => { i = Math.max(0, Math.min(cards.length - 1, i)); const top = picks.getBoundingClientRect().top + scrollY; scrollToY(top + (picks.offsetHeight - innerHeight) * ((i + .5) / cards.length)); };
   document.getElementById("prev").addEventListener("click", () => toCard(Math.round(f) - 1));
   document.getElementById("next").addEventListener("click", () => toCard(Math.round(f) + 1));
   addEventListener("keydown", e => {
