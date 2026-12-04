@@ -941,6 +941,12 @@ ul,ol{list-style:none;padding:0}
 <script>
 (() => {
   const doc = document.documentElement, body = document.body;
+  /* always open at the top: no restored scroll position, no #anchor jump */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  scrollTo(0, 0);
+  addEventListener("pageshow", e => { if (e.persisted) scrollTo(0, 0); });
+  addEventListener("beforeunload", () => scrollTo(0, 0));
   body.classList.remove("no-js");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   body.classList.add(reduce ? "reduce" : "js");
